@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>PHILNAK Diagnostic Health Centre | Smart Care + AI Chat</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    :root {
+      --bg-body: #f9fafc;
+      --bg-card: #ffffff;
+      --text-primary: #1e2a3e;
+      --text-secondary: #2d4a5c;
+      --accent: #1f8a4c;
+      --accent-light: #e2f0e6;
+      --border-light: #eef2f0;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      --hero-bg: linear-gradient(120deg, #eef5f0 0%, #ffffff 100%);
+      --navbar-bg: white;
+      --footer-bg: #0c2f24;
+      --footer-text: #cbd5e0;
+    }
+
+    body.dark {
+      --bg-body: #121826;
+      --bg-card: #1e2a3a;
+      --text-primary: #eef2f5;
+      --text-secondary: #cbd5e6;
+      --accent: #34d399;
+      --accent-light: #2c3e2f;
+      --border-light: #2d3e42;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+      --hero-bg: linear-gradient(135deg, #0c1a1a 0%, #1a2a2a 100%);
+      --navbar-bg: #0f1724;
+      --footer-bg: #0a0f16;
+      --footer-text: #9aa9b9;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    .navbar {
+      background: var(--navbar-bg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(0px);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0b5e7e, var(--accent));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .dark-mode-toggle {
+      background: var(--accent-light);
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: 0.2s;
+    }
+    @media (max-width: 760px) {
+      .nav-flex { flex-direction: column; gap: 12px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* hero */
+    .hero {
+      background: var(--hero-bg);
+      padding: 70px 0 80px;
+      border-bottom-left-radius: 48px;
+      border-bottom-right-radius: 48px;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1.2; }
+    .hero-text .badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .hero-text h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+    .hero-text h1 span { color: var(--accent); }
+    .hero-text p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 32px; }
+    .hero-image { flex: 0.9; text-align: center; }
+    .hero-image img { max-width: 100%; border-radius: 48px; box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2); }
+    .btn-appoint {
+      background: var(--accent);
+      color: white;
+      padding: 14px 32px;
+      font-weight: 700;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(31,138,76,0.3);
+    }
+    .btn-appoint:hover { transform: translateY(-3px); filter: brightness(1.05); }
+
+    /* section */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 60px 0 40px;
+      text-align: center;
+    }
+    .section-title:after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      margin: 12px auto 0;
+      border-radius: 4px;
+      display: block;
+    }
+
+    /* services grid with animation */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+    .service-card {
+      background: var(--bg-card);
+      padding: 28px 20px;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: center;
+      border: 1px solid var(--border-light);
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.2);
+      border-color: var(--accent);
+    }
+    .service-icon { font-size: 2.8rem; color: var(--accent); margin-bottom: 18px; transition: 0.2s; }
+    .service-card:hover .service-icon { transform: scale(1.1); }
+    .service-card h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .service-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+    /* contact + whatsapp */
+    .contact-section {
+      background: var(--bg-card);
+      border-radius: 48px;
+      margin: 60px 0;
+      padding: 50px 40px;
+      box-shadow: var(--shadow);
+    }
+    .contact-wrapper { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+    .contact-info { flex: 1.2; }
+    .contact-detail { display: flex; align-items: center; gap: 18px; margin: 28px 0; }
+    .contact-detail i { font-size: 1.8rem; width: 48px; height: 48px; background: var(--accent-light); border-radius: 60px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent); }
+    .whatsapp-inline {
+      background: #25D366;
+      padding: 14px 28px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+    .whatsapp-inline:hover { background: #0f9e4a; transform: translateY(-3px); }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: white;
+      z-index: 1000;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    /* AI Chatbot styles */
+    .chatbot-container {
+      position: fixed;
+      bottom: 110px;
+      right: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .chat-toggle {
+      background: var(--accent);
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 30px;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chat-window {
+      width: 320px;
+      background: var(--bg-card);
+      border-radius: 28px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+      margin-bottom: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-light);
+      transition: 0.2s;
+    }
+    .chat-header {
+      background: var(--accent);
+      padding: 15px;
+      color: white;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-messages {
+      height: 320px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .message {
+      max-width: 85%;
+      padding: 8px 12px;
+      border-radius: 18px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+    .user-msg {
+      background: var(--accent-light);
+      color: var(--text-primary);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .bot-msg {
+      background: var(--border-light);
+      color: var(--text-primary);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-input-area {
+      display: flex;
+      padding: 12px;
+      gap: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 40px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-body);
+      color: var(--text-primary);
+    }
+    .chat-input-area button {
+      background: var(--accent);
+      border: none;
+      color: white;
+      border-radius: 40px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-light);
+    }
+    .qr-btn {
+      background: var(--accent-light);
+      border: none;
+      font-size: 0.7rem;
+      padding: 5px 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      color: var(--accent);
+    }
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      text-align: center;
+      padding: 28px;
+      border-radius: 40px 40px 0 0;
+      margin-top: 40px;
+    }
+    @media (max-width: 600px) {
+      .chat-window { width: 280px; right: 10px; }
+      .hero-text h1 { font-size: 2.1rem; }
+    }
+    @keyframes bounceChat {
+      0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); }
+    }
+    .chat-toggle:hover { animation: bounceChat 0.4s ease; }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>PHILNAK</h1>
+      <p>Diagnostic Health Centre</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section id="home">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text" data-aos="fade-right">
+        <div class="badge"><i class="fas fa-heartbeat"></i> Excellence in care</div>
+        <h1>We offer the <span>best healthcare</span> for you & family</h1>
+        <p>PHILNAK Diagnostic Health Centre – advanced diagnostics, compassionate treatment. Your health, our priority.</p>
+        <a href="#contact" class="btn-appoint"><i class="fas fa-calendar-check"></i> Get in touch</a>
+      </div>
+      <div class="hero-image" data-aos="fade-left">
+        <img src="https://images.pexels.com/photos/4021775/pexels-photo-4021775.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Medical team" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<div class="container" id="services">
+  <div class="section-title" data-aos="fade-up">Our Specialized Services</div>
+  <div class="services-grid">
+    <!-- 15 services as required -->
+    <div class="service-card" data-aos="zoom-in"><div class="service-icon"><i class="fas fa-stethoscope"></i></div><h3>Consultation</h3><p>Expert medical consultation</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="40"><div class="service-icon"><i class="fas fa-flask"></i></div><h3>Laboratory</h3><p>Advanced lab tests</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="80"><div class="service-icon"><i class="fas fa-capsules"></i></div><h3>Pharmacy</h3><p>Genuine medicines</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="120"><div class="service-icon"><i class="fas fa-waveform"></i></div><h3>Ultrasound</h3><p>High-res imaging</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="160"><div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Physiotherapy</h3><p>Rehab & recovery</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="200"><div class="service-icon"><i class="fas fa-female"></i></div><h3>Family Planning & Counselling</h3><p>Confidential support</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="240"><div class="service-icon"><i class="fas fa-heartbeat"></i></div><h3>ECG & Echo</h3><p>Cardiac diagnostics</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="280"><div class="service-icon"><i class="fas fa-baby-carriage"></i></div><h3>ANC Profile</h3><p>Antenatal care</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="320"><div class="service-icon"><i class="fas fa-notes-medical"></i></div><h3>Medical Examinations</h3><p>Checkups & corporate</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="360"><div class="service-icon"><i class="fas fa-brain"></i></div><h3>Psychiatric Department</h3><p>Mental health support</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="400"><div class="service-icon"><i class="fas fa-home"></i></div><h3>Home Based Care</h3><p>Nurses at home</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="440"><div class="service-icon"><i class="fas fa-truck-medical"></i></div><h3>Lab Sampling & Drug Delivery</h3><p>Doorstep service</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="480"><div class="service-icon"><i class="fas fa-tooth"></i></div><h3>Dental X-Ray</h3><p>Digital dental imaging</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="520"><div class="service-icon"><i class="fas fa-virus"></i></div><h3>Screening</h3><p>Early detection</p></div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="560"><div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>V.C.T</h3><p>Voluntary testing</p></div>
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="container" id="contact">
+  <div class="contact-section" data-aos="fade-up">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3><i class="fas fa-address-card"></i> Reach PHILNAK</h3>
+        <div class="contact-detail"><i class="fas fa-phone-alt"></i><div><strong>Phone / WhatsApp:</strong><br>0780 473 384</div></div>
+        <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><div><strong>Location:</strong><br> Oginga Odinga Street, Opp Menengai Sec.</div></div>
+        <div class="contact-detail"><i class="fas fa-envelope"></i><div><strong>Email:</strong><br> philipwamba24@gmail.com</div></div>
+        <a href="https://wa.me/254780473384?text=Hello%20PHILNAK%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="whatsapp-inline"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+      <div class="contact-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.790892679531!2d36.072815!3d-0.284819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182992b18c4f9db5%3A0x3d22f1acb0a4621!2sOginga%20Odinga%20St%2C%20Nakuru!5e0!3m2!1sen!2ske!4v1719999999999!5m2!1sen!2ske" width="100%" height="250" style="border-radius:24px; border:0;" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/254780473384?text=Hi%20PHILNAK%2C%20I%20need%20medical%20help" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<!-- AI Chatbot -->
+<div class="chatbot-container" id="chatbotContainer">
+  <div class="chat-window" id="chatWindow" style="display: none;">
+    <div class="chat-header">
+      <span><i class="fas fa-robot"></i> PHILNAK Health AI</span>
+      <button id="closeChat" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-msg">👋 Hello! I'm PHILNAK's health assistant. Ask me about symptoms, services, or general health tips. Type "hi" to start!</div>
+    </div>
+    <div class="quick-replies" id="quickReplies">
+      <!-- dynamic quick replies from common questions -->
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask a health question...">
+      <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chat-toggle" id="chatToggleBtn"><i class="fas fa-comment-dots"></i></button>
+</div>
+
+<footer>
+  <p>© 2026 PHILNAK Diagnostic Health Centre — We offer the best healthcare | 0780 473 384</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true });
+
+  // Dark Mode Toggle
+  const toggleBtn = document.getElementById('darkModeToggle');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const icon = toggleBtn.querySelector('i');
+    if(document.body.classList.contains('dark')) {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    } else {
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+    }
+  });
+
+  // ---------- AI CHATBOT with 10+ common health Q&A + "hi" response ----------
+  const chatWindow = document.getElementById('chatWindow');
+  const toggleChat = document.getElementById('chatToggleBtn');
+  const closeChat = document.getElementById('closeChat');
+  const chatMessagesDiv = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('sendChat');
+  const quickRepliesDiv = document.getElementById('quickReplies');
+
+  // Common health Q&A knowledge base (10+ items)
+  const healthQA = [
+    { keywords: ["hi", "hello", "hey"], answer: "Hi there! 👋 I'm your PHILNAK health assistant. How can I help you today? You can ask about flu, malaria, diet, checkups, mental health, etc." },
+    { keywords: ["flu", "cold", "influenza", "symptoms of flu"], answer: "🤧 Common flu symptoms: fever, cough, sore throat, runny nose, body aches. Rest, fluids, and OTC meds help. Visit PHILNAK for severe cases." },
+    { keywords: ["malaria", "fever", "chills"], answer: "🦟 Malaria symptoms: high fever, chills, sweating, headache. Get tested at our lab for accurate diagnosis. Early treatment saves lives!" },
+    { keywords: ["headache", "migraine"], answer: "🤕 Persistent headaches could be due to stress, dehydration, or eye strain. If severe, consult our doctors for evaluation." },
+    { keywords: ["bp", "blood pressure", "hypertension"], answer: "❤️ Maintain healthy BP: low salt, exercise regularly. We offer BP monitoring & cardiac services (ECG/Echo) at PHILNAK." },
+    { keywords: ["diabetes", "sugar", "blood sugar"], answer: "🍬 Diabetes signs: excessive thirst, frequent urination, fatigue. Get your glucose test done at our laboratory today." },
+    { keywords: ["nutrition", "diet", "healthy eating"], answer: "🥗 Balanced diet: fruits, vegetables, whole grains, lean protein. Stay hydrated! Our dietitians can guide you." },
+    { keywords: ["vaccination", "vaccine", "covid"], answer: "💉 PHILNAK offers various vaccinations. Please call 0780 473 384 or visit us for updated schedules." },
+    { keywords: ["mental health", "stress", "anxiety"], answer: "🧠 Mental health matters! We have a Psychiatric Department & counselling. Don't hesitate to book a session." },
+    { keywords: ["checkup", "full body", "medical exam"], answer: "🏥 Comprehensive medical checkups available at PHILNAK. Includes lab, ECG, doctor consult. Stay proactive about your health." },
+    { keywords: ["pregnancy", "anc", "antenatal"], answer: "🤰 Our ANC Profile ensures maternal & fetal well-being. Regular scans & checkups at PHILNAK for a healthy journey." },
+    { keywords: ["physio", "physiotherapy", "pain"], answer: "💪 Physiotherapy helps with back pain, joint issues, post-surgery recovery. Book an appointment with our experts." },
+    { keywords: ["stomach", "diarrhea", "vomiting"], answer: "⚠️ Stomach issues: keep hydrated, avoid spicy food. If persistent >2 days, visit our clinic for treatment." },
+    { keywords: ["allergy", "skin rash"], answer: "🌿 Allergies can cause rashes, itching. We provide allergy screening & medication. Consult our physician." }
+  ];
+
+  function getBotReply(userMessage) {
+    let msgLower = userMessage.toLowerCase();
+    for (let q of healthQA) {
+      for (let kw of q.keywords) {
+        if (msgLower.includes(kw)) {
+          return q.answer;
+        }
+      }
+    }
+    return "Thank you for your question. For personalized medical advice, please visit PHILNAK Diagnostic Centre or call 0780 473 384. I can also assist with common symptoms (flu, malaria, BP, etc).";
+  }
+
+  function addMessage(text, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `message ${sender === 'user' ? 'user-msg' : 'bot-msg'}`;
+    msgDiv.innerText = text;
+    chatMessagesDiv.appendChild(msgDiv);
+    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+  }
+
+  function updateQuickReplies() {
+    // show 6 trending questions from knowledge base (unique answers)
+    const uniqueQuestions = [
+      "Flu symptoms?", "Malaria signs?", "Blood pressure tips", "Diabetes check", 
+      "Mental health support", "Pregnancy ANC", "Physiotherapy help", "Full checkup cost?"
+    ];
+    quickRepliesDiv.innerHTML = '';
+    uniqueQuestions.slice(0,6).forEach(q => {
+      const btn = document.createElement('button');
+      btn.className = 'qr-btn';
+      btn.innerText = q;
+      btn.addEventListener('click', () => {
+        chatInput.value = q;
+        handleSendMessage();
+      });
+      quickRepliesDiv.appendChild(btn);
+    });
+  }
+
+  function handleSendMessage() {
+    let text = chatInput.value.trim();
+    if (text === "") return;
+    addMessage(text, 'user');
+    chatInput.value = "";
+    // simulate typing
+    setTimeout(() => {
+      let reply = getBotReply(text);
+      addMessage(reply, 'bot');
+      // if user says hi, the QA already handles hi reply. Ensure hi mapping gives "Hi there! ..." as per QA first.
+    }, 400);
+  }
+
+  sendBtn.addEventListener('click', handleSendMessage);
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleSendMessage();
+  });
+
+  toggleChat.addEventListener('click', () => {
+    if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+      chatWindow.style.display = 'flex';
+      updateQuickReplies();
+    } else {
+      chatWindow.style.display = 'none';
+    }
+  });
+  closeChat.addEventListener('click', () => { chatWindow.style.display = 'none'; });
+
+  // initial setup: window hidden, but show quick on open
+  chatWindow.style.display = 'none';
+  updateQuickReplies();
+
+  // Extra animation for the chat toggle icon pulse
+  const style = document.createElement('style');
+  style.innerHTML = `@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent); } 70% { box-shadow: 0 0 0 8px rgba(31,138,76,0); } 100% { box-shadow: 0 0 0 0 rgba(31,138,76,0); } } .chat-toggle { animation: pulseGlow 1.8s infinite; }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
